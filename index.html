@@ -200,6 +200,7 @@
   ===== EDIT YOUR GAMES HERE =====
   live: true  -> shows "Get it on Google Play" button (set this when the game is published)
   live: false -> shows "Coming soon"
+  id: Play Store package name ("" = button opens a Google Play search instead)
   privacy: link to the game's privacy policy page ("" = hidden)
 */
 const GAMES = [
@@ -207,13 +208,13 @@ const GAMES = [
     id: "com.makeitapps.wordtower", live: true, privacy: "",
     text: "Letters rain into the tower! Swipe words before it fills up. 300 levels, bombs, wildcards and 5 languages." },
   { name: "Word Knot", genre: "Word game", icon: "icon-sanasolmu.webp",
-    id: "", live: false, privacy: "",
+    id: "", live: true, privacy: "",
     text: "Find as many words as you can from the letter grid before time runs out. Play live rounds against other players around the clock, in 7 languages." },
   { name: "Guess the Sound", genre: "Quiz", icon: "icon-guessthesound.webp",
     id: "com.makeitapps.guessthesound", live: true, privacy: "",
     text: "Listen carefully and guess what makes the sound! Hundreds of levels, a daily challenge and stars to collect. Fun for kids and adults." },
   { name: "Gold Casino", genre: "Casino (play money)", icon: "icon-goldcasino.webp",
-    id: "", live: false, privacy: "",
+    id: "", live: true, privacy: "",
     text: "15 casino games with slots, bonus games and blackjack. Free daily coins. Play money only: no real-money gambling and no cash prizes. 18+." },
   { name: "MISE-recipebook", genre: "Recipe app", icon: "icon-mise.webp",
     id: "app.mise.recipes", live: true, privacy: "",
@@ -237,7 +238,9 @@ const pgrid = document.getElementById("privacyGrid");
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 GAMES.forEach(g => {
-  const url = "https://play.google.com/store/apps/details?id=" + encodeURIComponent(g.id);
+  const url = g.id
+    ? "https://play.google.com/store/apps/details?id=" + encodeURIComponent(g.id)
+    : "https://play.google.com/store/search?c=apps&q=" + encodeURIComponent(g.name + " MakeITapps");
   const card = document.createElement("article");
   card.className = "game";
   card.innerHTML =
@@ -247,7 +250,7 @@ GAMES.forEach(g => {
     `
      <h3>${esc(g.name)}</h3><div class="genre">${esc(g.genre)}</div>
      <p>${esc(g.text)}</p>` +
-    (g.live && g.id
+    (g.live
       ? `<a class="play" href="${url}" target="_blank" rel="noopener"><svg><use href="#gp"/></svg>Get it on Google Play</a>`
       : `<span class="soon">Coming soon</span>`);
   grid.appendChild(card);
